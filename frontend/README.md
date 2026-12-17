@@ -1,16 +1,45 @@
-# React + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React dashboard for the AI-Powered Talent Intelligence Platform. The interface accepts a GitHub profile URL, calls the Express API, displays profile metrics and rule-based scores, and exports the visible report as a PDF.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19
+- Vite 7
+- Axios
+- Framer Motion
+- Chart.js and react-chartjs-2
+- html2canvas and jsPDF
 
-## React Compiler
+## Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+From this directory:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL shown by Vite (usually `http://localhost:5173`).
+
+The backend must also be running at `http://localhost:5000`. The API request is currently configured directly in `src/App.jsx` at `/api/analyze`; update this configuration before deploying the frontend to a different environment.
+
+## Available scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+
+## Main files
+
+- `src/App.jsx` — dashboard, candidate/recruiter views, API request, chart and PDF export.
+- `src/App.css` — dashboard styling.
+- `src/index.css` — global styling.
+- `src/main.jsx` — React application entry point.
+
+For full-stack setup, backend configuration, API details, scoring methodology and project limitations, see the [root README](../README.md).
+
+> The displayed scoring and recommendation labels are rule-based prototype outputs, not validated AI predictions or hiring advice.
